@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernstation Nuklide und Zerfall</title>
+<meta name="claude:search" content="Interaktive Lernstation zur Radioaktivität für die Schule: Atomkern bauen, Isotope vergleichen, die Uran-Zerfallsreihe in der Nuklidkarte Schritt für Schritt animieren oder selbst steuern, Zufall beim Zerfall beobachten und ein Quiz mit Musterlösungen. Dunkles Design mit leuchtenden Farben für α- und β-Zerfall.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: eine lange, ruhige Spalte; jede Station ist eine Kachel mit großer Grafik und kurzem Text */
+:root{--bg:#0b1220;--panel:#131d33;--panel2:#1a2744;--ink:#eef3ff;--mute:#a7b6d6;--line:#2a3a60;
+--alpha:#ff8a65;--beta:#3ddc97;--proton:#ff5d73;--neutron:#8fa6cf;--accent:#5cc8ff;--gold:#ffd166;
+--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Source Sans 3","Segoe UI",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--body);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header.hero{padding:56px 0 28px;background:radial-gradient(900px 340px at 78% -10%,#1d3a7a55,transparent 70%)}
+.eyebrow{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;color:var(--accent)}
+.hero h1{font-size:clamp(34px,6.5vw,60px);font-weight:800;margin:8px 0 14px}
+.hero p{max-width:60ch;color:var(--mute);font-size:20px;margin:0}
+nav.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+nav.jump a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:7px 14px;border-radius:99px;font-size:16px;font-weight:600}
+nav.jump a:hover{border-color:var(--accent)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:8px 0 6px}
+.key{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.key b{display:block;font-family:var(--display);font-size:22px;margin-bottom:4px}
+.key.a b{color:var(--alpha)} .key.b b{color:var(--beta)} .key.c b{color:var(--accent)}
+.key .big{font-size:30px;font-family:var(--display);font-weight:800;letter-spacing:.01em}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Radioaktivität · Gruppe 1</div>
+  <h1>Nuklide und radioaktiver Zerfall</h1>
+  <p>Isotope, stabile und instabile Nuklide, Nuklidkarte, Zerfallsreihen. Hier kannst du alles anfassen, ausprobieren und am Ende dein Wissen testen.</p>
+  <nav class="jump" aria-label="Sprungmarken">
+    <a href="#kern">1 Kern bauen</a><a href="#begriffe">2 Begriffe und Formeln</a><a href="#karte">3 Nuklidkarte</a><a href="#zufall">4 Zufall</a><a href="#quiz">5 Quiz</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<section aria-labelledby="k0" style="margin-top:8px">
+  <h2 id="k0" class="sr" style="position:absolute;left:-9999px">Das Wichtigste</h2>
+  <div class="three">
+    <div class="key c"><b>Nuklid = Z und A</b>Die Protonenzahl Z legt das Element fest. Die Nukleonenzahl A zählt Protonen und Neutronen zusammen.<div class="big">A = Z + N</div></div>
+    <div class="key a"><b>α-Zerfall</b>Der Kern schickt einen Helium-4-Kern los und wird leichter.<div class="big">A − 4 · Z − 2</div></div>
+    <div class="key b"><b>β⁻-Zerfall</b>Ein Neutron wird zum Proton, ein Elektron fliegt weg. Die Masse bleibt.<div class="big">A bleibt · Z + 1</div></div>
+  </div>
+</section>
+
+<style>
+section.st{margin:46px 0}
+.st>h2{font-size:clamp(26px,4.4vw,38px);font-weight:800;display:flex;gap:12px;align-items:baseline}
+.st>h2 .n{color:var(--bg);background:var(--accent);font-size:.6em;width:1.7em;height:1.7em;border-radius:50%;display:inline-grid;place-items:center;flex:none;transform:translateY(-.1em)}
+.st>.lead{color:var(--mute);max-width:62ch;margin:8px 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.btn{font:600 17px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 16px;cursor:pointer;min-height:44px}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.alpha{border-color:var(--alpha);color:var(--alpha)} .btn.beta{border-color:var(--beta);color:var(--beta)}
+.btn.go{background:var(--accent);color:#06101f;border-color:var(--accent)}
+.nuc{display:inline-flex;align-items:center;font-weight:700;white-space:nowrap}
+.nuc .az{display:flex;flex-direction:column;font-size:.62em;line-height:1.05;text-align:right;margin-right:2px;font-weight:600}
+.eq{font-size:24px;line-height:2;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.pill{display:inline-block;padding:2px 12px;border-radius:99px;font-weight:700;font-size:15px}
+.pill.ok{background:#3ddc9722;color:var(--beta)} .pill.no{background:#ff8a6522;color:var(--alpha)}
+</style>
+
+<!-- 1 Kern bauen -->
+<section class="st" id="kern" aria-labelledby="h1">
+  <h2 id="h1"><span class="n">1</span>Atomkerne anschauen</h2>
+  <p class="lead">Wähle ein Nuklid. Rot sind Protonen, grau Neutronen. Bei instabilen Kernen kannst du den Zerfall auslösen und zusehen, was passiert.</p>
+  <style>
+  .lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+  @media (max-width:760px){.lab{grid-template-columns:1fr}}
+  #nucCanvas{width:100%;max-width:380px;aspect-ratio:1;display:block;margin:0 auto;background:radial-gradient(circle,#16264a,#0d1730 70%);border-radius:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .chip{font:600 16px var(--body);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;min-height:40px}
+  .chip[aria-pressed=true]{background:var(--accent);color:#06101f;border-color:var(--accent)}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+  .fact{background:var(--panel2);border-radius:12px;padding:8px 10px;text-align:center}
+  .fact span{display:block;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+  .fact b{font:800 28px var(--display)}
+  .fact.p b{color:var(--proton)} .fact.n b{color:var(--neutron)}
+  .legend{display:flex;gap:14px;font-size:15px;color:var(--mute);margin-top:6px;justify-content:center}
+  .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  </style>
+  <div class="lab card">
+    <div>
+      <canvas id="nucCanvas" width="760" height="760" role="img" aria-label="Animierter Atomkern aus Protonen und Neutronen"></canvas>
+      <div class="legend"><span><i class="dot" style="background:var(--proton)"></i>Proton</span><span><i class="dot" style="background:var(--neutron)"></i>Neutron</span><span><i class="dot" style="background:var(--beta)"></i>Elektron</span></div>
+    </div>
+    <div>
+      <div class="chips" id="chips" role="group" aria-label="Nuklid wählen"></div>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <div style="font-size:42px" id="nucBig"></div>
+        <div><div id="nucName" style="font:800 24px var(--display)"></div><span id="nucStatus"></span></div>
+      </div>
+      <div class="facts">
+        <div class="fact p"><span>Protonen Z</span><b id="fZ"></b></div>
+        <div class="fact n"><span>Neutronen N</span><b id="fN"></b></div>
+        <div class="fact"><span>Nukleonen A</span><b id="fA"></b></div>
+      </div>
+      <p id="nucNote" style="margin:0 0 12px;color:var(--mute)"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn go" id="decayBtn" type="button">Zerfall auslösen</button>
+        <button class="btn" id="resetBtn" type="button">Zurücksetzen</button>
+      </div>
+      <div class="eq" id="decayEq" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <b style="font-family:var(--display);font-size:20px">Warum sind manche Kerne instabil?</b>
+    <p style="margin:6px 0 0;color:var(--mute)">Protonen stoßen sich elektrisch ab. Alle Nukleonen ziehen sich mit der starken Kernkraft an, aber nur auf kurze Distanz. Stimmt das Verhältnis von Protonen und Neutronen nicht oder ist der Kern zu groß, gewinnt irgendwann die Abstoßung: Der Kern ist <b style="color:var(--ink)">instabil</b> und wandelt sich um. Er heißt dann <b style="color:var(--ink)">Mutterkern</b>, das Ergebnis <b style="color:var(--ink)">Tochterkern</b>.</p>
+  </div>
+</section>
+
+<!-- 2 Begriffe -->
+<section class="st" id="begriffe" aria-labelledby="h2">
+  <h2 id="h2"><span class="n">2</span>Begriffe und Formeln</h2>
+  <p class="lead">Das brauchst du für jede Aufgabe. Die farbigen Gleichungen gelten für jeden Kern.</p>
+  <style>
+  .gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+  .gloss div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+  .gloss dt{font:800 20px var(--display);color:var(--accent)} .gloss dd{margin:2px 0 0;color:var(--mute)}
+  .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:14px}
+  .form .card{border-left:6px solid var(--line)}
+  .form .a{border-left-color:var(--alpha)} .form .b{border-left-color:var(--beta)} .form .g{border-left-color:var(--gold)}
+  .form h3{font-size:22px;margin-bottom:4px}
+  .form .eq{font-size:22px;line-height:1.9}
+  .form small{color:var(--mute);font-size:16px;display:block}
+  </style>
+  <dl class="gloss" style="margin:0">
+    <div><dt>Z · Protonenzahl</dt><dd>Anzahl der Protonen. Sie legt das Element fest.</dd></div>
+    <div><dt>N · Neutronenzahl</dt><dd>Anzahl der Neutronen. N = A − Z</dd></div>
+    <div><dt>A · Nukleonenzahl</dt><dd>Protonen plus Neutronen: A = Z + N</dd></div>
+    <div><dt>Nuklid</dt><dd>Eine Kernsorte, festgelegt durch Z und A. Kurz: Ra-226</dd></div>
+    <div><dt>Isotope</dt><dd>Nuklide mit gleichem Z, aber anderem N. C-12, C-13 und C-14 sind Isotope.</dd></div>
+    <div><dt>Radionuklid</dt><dd>Ein instabiles Nuklid, das von selbst zerfällt.</dd></div>
+    <div><dt>Zerfallsreihe</dt><dd>Kette von Zerfällen, bis ein stabiles Nuklid erreicht ist.</dd></div>
+  </dl>
+  <div class="form">
+    <div class="card a"><h3 style="color:var(--alpha)">α-Zerfall</h3><div class="eq" id="fa"></div><small>Der Kern gibt einen Helium-4-Kern ab. A sinkt um 4, Z um 2.</small></div>
+    <div class="card b"><h3 style="color:var(--beta)">β⁻-Zerfall</h3><div class="eq" id="fb"></div><small>Ein Neutron wird zu Proton, Elektron und Antineutrino. A bleibt, Z steigt um 1.</small></div>
+    <div class="card g"><h3 style="color:var(--gold)">γ-Strahlung</h3><div class="eq" id="fg"></div><small>Der Kern gibt nur Energie ab. A und Z bleiben gleich. Mehr dazu in Station 2.</small></div>
+  </div>
+</section>
+
+<!-- 3 Nuklidkarte -->
+<section class="st" id="karte" aria-labelledby="h3">
+  <h2 id="h3"><span class="n">3</span>Nuklidkarte und Zerfallsreihe</h2>
+  <p class="lead">Jedes Kästchen ist ein Nuklid: nach rechts steigt die Neutronenzahl N, nach oben die Protonenzahl Z. Ein α-Zerfall ist ein Schritt 2 links und 2 runter. Ein β⁻-Zerfall ist 1 links und 1 hoch. Starte bei Uran-238 und komm bis zum stabilen Blei-206.</p>
+  <style>
+  .mapcard{padding:12px}
+  #mapSvg{width:100%;height:auto;display:block}
+  .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 4px}
+  .counters{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+  .cnt{background:var(--panel2);border-radius:12px;padding:6px 14px;font-weight:700}
+  .cnt.a{color:var(--alpha)} .cnt.b{color:var(--beta)}
+  #mapMsg{min-height:3.2em;margin:8px 2px 0}
+  .win{color:var(--gold);font-weight:700}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  .pulse{animation:pulse 1.2s infinite}
+  </style>
+  <div class="card mapcard">
+    <svg id="mapSvg" viewBox="0 0 740 440" role="img" aria-label="Nuklidkarte mit Zerfallspfad von Uran-238 zu Blei-206"></svg>
+    <div class="ctl">
+      <button class="btn alpha" id="bA" type="button">α-Zerfall</button>
+      <button class="btn beta" id="bB" type="button">β⁻-Zerfall</button>
+      <button class="btn" id="bUndo" type="button">Schritt zurück</button>
+      <button class="btn go" id="bPlay" type="button">▶ Reihe abspielen</button>
+      <button class="btn" id="bReset" type="button">Neu starten</button>
+      <div class="counters"><span class="cnt a">α: <span id="cA">0</span></span><span class="cnt b">β⁻: <span id="cB">0</span></span></div>
+    </div>
+    <div class="eq" id="mapEq" aria-live="polite"></div>
+    <div id="mapMsg" aria-live="polite"></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <b style="font-family:var(--display);font-size:20px">Gesamtbilanz ohne Zeichnen</b>
+    <p style="margin:6px 0 0;color:var(--mute)">U-238 → Pb-206: A sinkt um 238 − 206 = 32. Nur α-Zerfälle ändern A, jeder um 4. Also 32 ÷ 4 = <b style="color:var(--alpha)">8 α</b>. Diese senken Z um 16 auf 76. Nötig sind aber 82, also 6 Schritte nach oben: <b style="color:var(--beta)">6 β⁻</b>. Weil nur α-Zerfälle A verändern, unterscheiden sich alle Nuklide einer Reihe in A um Vielfache von 4. In jeder natürlichen Reihe kommt außerdem das radioaktive Edelgas Radon vor.</p>
+  </div>
+</section>
+
+<!-- 4 Zufall -->
+<section class="st" id="zufall" aria-labelledby="h4">
+  <h2 id="h4"><span class="n">4</span>Wann zerfällt ein Kern?</h2>
+  <p class="lead">100 gleiche, instabile Kerne. In jedem Zeitschritt hat jeder Kern dieselbe Chance zu zerfallen. Niemand kann vorhersagen, welcher als Nächster dran ist. Nur die ganze Menge folgt einer Kurve.</p>
+  <style>
+  .rnd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}
+  @media (max-width:760px){.rnd{grid-template-columns:1fr}}
+  #rndGrid,#rndPlot{width:100%;display:block;border-radius:12px;background:#0d1730}
+  #rndGrid{aspect-ratio:1;max-width:380px;margin:0 auto}
+  #rndPlot{aspect-ratio:16/11}
+  input[type=range]{width:100%;accent-color:#5cc8ff;height:32px}
+  </style>
+  <div class="card rnd">
+    <canvas id="rndGrid" width="500" height="500" role="img" aria-label="100 Kerne, zerfallene sind dunkel"></canvas>
+    <div>
+      <canvas id="rndPlot" width="640" height="440" role="img" aria-label="Anzahl der noch nicht zerfallenen Kerne über der Zeit"></canvas>
+      <label for="pSlide" style="display:block;margin-top:10px">Zerfallschance pro Schritt: <b id="pVal">12 %</b></label>
+      <input type="range" id="pSlide" min="3" max="30" value="12">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:6px 0">
+        <button class="btn go" id="rPlay" type="button">▶ Start</button>
+        <button class="btn" id="rReset" type="button">Neu</button>
+      </div>
+      <div>Noch nicht zerfallen: <b id="rLeft">100</b> · Zeitschritt: <b id="rT">0</b></div>
+      <p style="margin:6px 0 0;color:var(--mute);font-size:16px">Gestrichelt: der Erwartungswert. Die Punkte schwanken, die Kurve nicht. Mehr dazu in Station 4 (Halbwertszeit).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 Quiz -->
+<section class="st" id="quiz" aria-labelledby="h5">
+  <h2 id="h5"><span class="n">5</span>Teste dich</h2>
+  <p class="lead">Sechs Fragen mit Musterlösung. Tippe eine Antwort an, die Erklärung erscheint sofort.</p>
+  <style>
+  .q{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+  .q h3{font-size:20px;margin-bottom:10px}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+  .opt{font:600 17px var(--body);text-align:left;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:48px}
+  .opt:hover:not(:disabled){border-color:var(--accent)}
+  .opt.right{background:#3ddc9726;border-color:var(--beta)} .opt.wrong{background:#ff8a6526;border-color:var(--alpha)}
+  .why{margin-top:10px;color:var(--mute);display:none} .why.on{display:block}
+  .score{font:800 26px var(--display);text-align:center;margin:14px 0;color:var(--gold)}
+  </style>
+  <div id="quizBox"></div>
+  <div class="score" id="score" aria-live="polite"></div>
+</section>
+
+<section class="st" aria-labelledby="h6" style="margin-bottom:60px">
+  <h2 id="h6" style="font-size:28px">Mehr entdecken und Quellen</h2>
+  <div class="gloss" style="margin-top:12px">
+    <div><dt><a style="color:var(--accent)" href="https://phet.colorado.edu/de/simulations/alpha-decay">PhET: Alpha-Zerfall</a></dt><dd>Alpha-Teilchen treten aus Polonium-Kernen aus. Der Zeitpunkt ist zufällig.</dd></div>
+    <div><dt><a style="color:var(--accent)" href="https://nds.iaea.org/relnsd/vcharthtml/VChartHTML.html">IAEA Live Chart of Nuclides</a></dt><dd>Echte, interaktive Nuklidkarte (englisch). Klicke Nuklide an und lies Zerfallsart und Tochterkern ab.</dd></div>
+  </div>
+  <p style="color:var(--mute);font-size:15px;margin-top:14px">Quellen: eigene Unterrichtsunterlagen und Schulbuch Jahrgang 10; PhET Interactive Simulations, University of Colorado Boulder; IAEA Nuclear Data Services. Alle Grafiken und Animationen sind selbst erstellt. Die Übersicht der Stabilität ist vereinfacht.</p>
+</section>
+</main>
+
+<script>
+(function(){
+var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+var SYM="H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U".split(" ");
+var NAME={1:"Wasserstoff",2:"Helium",6:"Kohlenstoff",7:"Stickstoff",80:"Quecksilber",81:"Thallium",82:"Blei",83:"Bismut",84:"Polonium",85:"Astat",86:"Radon",87:"Francium",88:"Radium",89:"Actinium",90:"Thorium",91:"Protactinium",92:"Uran"};
+function sym(z){return SYM[z-1]||"?"}
+function nm(z){return NAME[z]||sym(z)}
+function nuc(A,Z,s){return '<span class="nuc"><span class="az"><span>'+A+'</span><span>'+Z+'</span></span>'+s+'</span>'}
+function nucz(A,Z){return nuc(A,Z,sym(Z))}
+var AR=' <span style="color:var(--mute)">→</span> ';
+
+/* Formeln in Station 2 */
+document.getElementById('fa').innerHTML=nuc('A','Z','X')+AR+nuc('A−4','Z−2','Y')+' + '+nuc(4,2,'He');
+document.getElementById('fb').innerHTML=nuc('A','Z','X')+AR+nuc('A','Z+1','Y')+' + '+nuc(0,-1,'e')+' + ν̄';
+document.getElementById('fg').innerHTML=nuc('A','Z','X*')+AR+nuc('A','Z','X')+' + γ';
+
+/* ---------- 1 Kern ---------- */
+var PRE=[
+ {Z:1,A:1,mode:null,note:"Das häufigste Wasserstoff-Isotop: ein einzelnes Proton, kein Neutron."},
+ {Z:1,A:2,mode:null,note:"Deuterium, ein stabiles Isotop von Wasserstoff mit einem Neutron."},
+ {Z:1,A:3,mode:'b',stable:true,note:"Tritium ist instabil (β⁻). Es wandelt sich in stabiles Helium-3 um.",dst:true},
+ {Z:2,A:4,mode:null,note:"Ein sehr fester Kern. Genau dieser Kern wird beim α-Zerfall abgegeben."},
+ {Z:6,A:12,mode:null,note:"Das häufigste Kohlenstoff-Isotop. Gleich viele Protonen und Neutronen."},
+ {Z:6,A:13,mode:null,note:"Auch stabil. Ein Isotop von C-12: gleiches Z, ein Neutron mehr."},
+ {Z:6,A:14,mode:'b',note:"Instabil (β⁻). Wird bei der Radiokarbonmethode zur Altersbestimmung genutzt.",dst:true},
+ {Z:88,A:226,mode:'a',note:"Radium-226 ist ein α-Strahler. Der Tochterkern Radon ist selbst wieder radioaktiv.",dst:false},
+ {Z:92,A:235,mode:'a',note:"Instabil (α). Der Tochterkern zerfällt weiter, es beginnt eine Zerfallsreihe.",dst:false},
+ {Z:92,A:238,mode:'a',note:"Das häufigste Uran-Isotop. Es steht am Anfang der Uran-Radium-Reihe.",dst:false}
+];
+var chips=document.getElementById('chips');
+PRE.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed','false');b.textContent=sym(p.Z)+'-'+p.A;b.onclick=function(){sel(i)};chips.appendChild(b);p.btn=b});
+var cv=document.getElementById('nucCanvas'),cx=cv.getContext('2d'),W=cv.width;
+var cur=null,parts=[],emit=[],scale=20;
+function mk(p){
+  var A=p.A,Z=p.Z,arr=[];
+  scale=Math.min(34,300/Math.sqrt(A));
+  for(var i=0;i<A;i++){var isP=Math.floor((i+1)*Z/A)>Math.floor(i*Z/A);arr.push({i:i,t:isP?'p':'n'})}
+  return arr;
+}
+function pos(i,t){var r=scale*1.0*Math.sqrt(i+.5)*1.0,a=i*2.39996323;return [W/2+r*Math.cos(a),W/2+r*Math.sin(a)]}
+function sel(i){
+  var p=PRE[i];cur={Z:p.Z,A:p.A,p:p,done:false};parts=mk(p);emit=[];
+  PRE.forEach(function(q,j){q.btn.setAttribute('aria-pressed',j===i?'true':'false')});
+  info();document.getElementById('decayEq').innerHTML='';
+}
+function info(){
+  var p=cur.p,Z=cur.Z,A=cur.A,unst=p.mode&&!cur.done;
+  document.getElementById('nucBig').innerHTML=nucz(A,Z);
+  document.getElementById('nucName').textContent=nm(Z)+'-'+A;
+  document.getElementById('fZ').textContent=Z;document.getElementById('fN').textContent=A-Z;document.getElementById('fA').textContent=A;
+  var st=document.getElementById('nucStatus');
+  if(cur.done){st.innerHTML='<span class="pill '+(p.dst?'ok':'no')+'">'+(p.dst?'Tochterkern stabil':'Tochterkern instabil, zerfällt weiter')+'</span>'}
+  else st.innerHTML=p.mode?'<span class="pill no">instabil · '+(p.mode==='a'?'α':'β⁻')+'-Strahler</span>':'<span class="pill ok">stabil</span>';
+  document.getElementById('nucNote').textContent=cur.done?'Das ist jetzt der Tochterkern. Mit „Zurücksetzen“ siehst du wieder den Mutterkern.':p.note;
+  document.getElementById('decayBtn').disabled=!unst;
+}
+document.getElementById('resetBtn').onclick=function(){sel(PRE.indexOf(cur.p))};
+document.getElementById('decayBtn').onclick=function(){
+  if(cur.done||!cur.p.mode)return;var Z=cur.Z,A=cur.A,now=performance.now();
+  if(cur.p.mode==='a'){
+    var rp=[],rn=[];
+    for(var k=parts.length-1;k>=0&&(rp.length<2||rn.length<2);k--){var q=parts[k];if(q.t==='p'&&rp.length<2)rp.push(k);else if(q.t==='n'&&rn.length<2)rn.push(k)}
+    var idx=rp.concat(rn).sort(function(a,b){return b-a});var cl=[];
+    idx.forEach(function(k){var q=parts.splice(k,1)[0];cl.push(q)});
+    var c=pos(cl[0].i);emit.push({kind:'a',x:c[0],y:c[1],t0:now,parts:cl});
+    cur.Z=Z-2;cur.A=A-4;
+    document.getElementById('decayEq').innerHTML=nucz(A,Z)+AR+nucz(A-4,Z-2)+' + '+nuc(4,2,'He')+'<span class="pill no">α</span>';
+  }else{
+    var k2=-1;for(var m=parts.length-1;m>=0;m--){if(parts[m].t==='n'){k2=m;break}}
+    parts[k2].t='p';var c2=pos(parts[k2].i);emit.push({kind:'b',x:c2[0],y:c2[1],t0:now});
+    cur.Z=Z+1;
+    document.getElementById('decayEq').innerHTML=nucz(A,Z)+AR+nucz(A,Z+1)+' + '+nuc(0,-1,'e')+' + ν̄<span class="pill ok">β⁻</span>';
+  }
+  cur.done=true;info();
+};
+function drawNuc(ts){
+  cx.clearRect(0,0,W,W);
+  var sec=ts/1000,rr=scale*0.82;
+  if(cur){
+    var R=0;
+    parts.forEach(function(q){
+      var c=pos(q.i),j=reduce?0:1.6,x=c[0]+Math.sin(sec*3.1+q.i*1.7)*j,y=c[1]+Math.cos(sec*2.7+q.i*2.3)*j;
+      var g=cx.createRadialGradient(x-rr*.3,y-rr*.3,rr*.1,x,y,rr);
+      if(q.t==='p'){g.addColorStop(0,'#ffb3bf');g.addColorStop(1,'#e0314f')}else{g.addColorStop(0,'#d9e4fa');g.addColorStop(1,'#6f86b3')}
+      cx.fillStyle=g;cx.beginPath();cx.arc(x,y,rr,0,7);cx.fill();
+    });
+    for(var e=emit.length-1;e>=0;e--){
+      var m=emit[e],dt=(ts-m.t0)/1000;if(dt>2.4){emit.splice(e,1);continue}
+      var dx=m.x-W/2,dy=m.y-W/2,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,al=Math.max(0,1-dt/2.4);
+      if(m.kind==='a'){
+        var d=dt*160+20,ex=m.x+ux*d,ey=m.y+uy*d;
+        cx.globalAlpha=al;cx.shadowColor='#ff8a65';cx.shadowBlur=24;
+        [['#e0314f',-1,-1],['#e0314f',1,1],['#6f86b3',1,-1],['#6f86b3',-1,1]].forEach(function(o){cx.fillStyle=o[0];cx.beginPath();cx.arc(ex+o[1]*rr*.6,ey+o[2]*rr*.6,rr*.75,0,7);cx.fill()});
+        cx.shadowBlur=0;cx.fillStyle='#ff8a65';cx.font='700 34px '+getComputedStyle(document.body).fontFamily;cx.fillText('α',ex+rr*2,ey-rr*1.4);cx.globalAlpha=1;
+      }else{
+        var d2=dt*300+10,ex2=m.x+ux*d2,ey2=m.y+uy*d2;
+        cx.globalAlpha=al;cx.shadowColor='#3ddc97';cx.shadowBlur=22;cx.fillStyle='#3ddc97';cx.beginPath();cx.arc(ex2,ey2,10,0,7);cx.fill();cx.shadowBlur=0;
+        cx.font='700 30px '+getComputedStyle(document.body).fontFamily;cx.fillText('e⁻',ex2+16,ey2-12);
+        cx.fillStyle='#a7b6d6';cx.beginPath();cx.arc(m.x-ux*(dt*200+10),m.y-uy*(dt*200+10),4,0,7);cx.fill();cx.globalAlpha=1;
+      }
+    }
+  }
+  requestAnimationFrame(drawNuc);
+}
+
+/* ---------- 3 Nuklidkarte ---------- */
+var N0=122,N1=148,Z0=80,Z1=94,CS=24,OX=58,OY=12,svg=document.getElementById('mapSvg'),NS='http://www.w3.org/2000/svg';
+var path=[{Z:92,A:238}],SERIES=['a','b','b','a','a','a','a','a','b','b','a','b','b','a'],playing=null,seriesOK=true;
+function X(N){return OX+(N-N0)*CS}function Y(Z){return OY+(Z1-Z)*CS}
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+function base(){
+  svg.innerHTML='';
+  var d=el('defs',{});
+  [['mA','#ff8a65'],['mB','#3ddc97']].forEach(function(m){var mk2=el('marker',{id:m[0],markerWidth:6,markerHeight:6,refX:4.5,refY:3,orient:'auto'},d);el('path',{d:'M0,0 L6,3 L0,6z',fill:m[1]},mk2)});
+  for(var z=Z0;z<=Z1;z++)for(var n=N0;n<=N1;n++){
+    var near=Math.abs((n-(z+Math.round(.0058*z*z)-0))) <=0; /* kein Stabilitätsband hier, siehe Hinweis */
+    el('rect',{x:X(n),y:Y(z),width:CS,height:CS,fill:'#101a30',stroke:'#24365c','stroke-width':.7});
+  }
+  for(var n2=N0;n2<=N1;n2+=2){var t=el('text',{x:X(n2)+CS/2,y:OY+(Z1-Z0+1)*CS+14,'text-anchor':'middle','font-size':10,fill:'#a7b6d6'});t.textContent=n2}
+  for(var z2=Z0;z2<=Z1;z2+=2){var t2=el('text',{x:OX-6,y:Y(z2)+CS/2+3.5,'text-anchor':'end','font-size':10,fill:'#a7b6d6'});t2.textContent=z2}
+  var lx=el('text',{x:OX+(N1-N0+1)*CS/2,y:OY+(Z1-Z0+1)*CS+32,'text-anchor':'middle','font-size':12,fill:'#eef3ff','font-weight':700});lx.textContent='Neutronenzahl N';
+  var ly=el('text',{transform:'translate(14,'+(OY+(Z1-Z0+1)*CS/2)+') rotate(-90)','text-anchor':'middle','font-size':12,fill:'#eef3ff','font-weight':700});ly.textContent='Protonenzahl Z';
+  /* Ziel markieren */
+  var gz=82,gn=124;el('rect',{x:X(gn)+1,y:Y(gz)+1,width:CS-2,height:CS-2,fill:'none',stroke:'#ffd166','stroke-width':2,'stroke-dasharray':'4 3'});
+  var gt=el('text',{x:X(gn)+CS/2,y:Y(gz)+CS+11,'text-anchor':'middle','font-size':9,fill:'#ffd166'});gt.textContent='Ziel';
+}
+function cell(s,i,last){
+  var Z=s.Z,N=s.A-Z,x=X(N),y=Y(Z);
+  var r=el('rect',{x:x+1,y:y+1,width:CS-2,height:CS-2,rx:4,fill:last?'#5cc8ff':'#27406f',stroke:last?'#ffffff':'#5cc8ff','stroke-width':last?2:1});
+  if(last)r.setAttribute('class','pulse');
+  var t=el('text',{x:x+CS/2,y:y+10,'text-anchor':'middle','font-size':9,'font-weight':700,fill:last?'#06101f':'#eef3ff'});t.textContent=sym(Z);
+  var t2=el('text',{x:x+CS/2,y:y+19.5,'text-anchor':'middle','font-size':7.5,fill:last?'#06101f':'#a7b6d6'});t2.textContent=s.A;
+}
+function render(animateLast){
+  base();
+  for(var i=1;i<path.length;i++){
+    var a=path[i-1],b=path[i],al=(a.A-b.A)===4,col=al?'#ff8a65':'#3ddc97',
+        x1=X(a.A-a.Z)+CS/2,y1=Y(a.Z)+CS/2,x2=X(b.A-b.Z)+CS/2,y2=Y(b.Z)+CS/2,dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),sh=11;
+    var ln=el('line',{x1:x1+dx/l*sh,y1:y1+dy/l*sh,x2:x2-dx/l*(sh+1),y2:y2-dy/l*(sh+1),stroke:col,'stroke-width':2.4,'marker-end':'url(#'+(al?'mA':'mB')+')'});
+    if(animateLast&&i===path.length-1&&!reduce){var L=l;ln.setAttribute('stroke-dasharray',L);ln.setAttribute('stroke-dashoffset',L);ln.style.animation='draw .55s ease forwards'}
+  }
+  path.forEach(function(s,i){cell(s,i,i===path.length-1)});
+  var c=path[path.length-1],al=0,be=0;
+  for(var j=1;j<path.length;j++){if(path[j-1].A-path[j].A===4)al++;else be++}
+  document.getElementById('cA').textContent=al;document.getElementById('cB').textContent=be;
+  var eq='';
+  if(path.length>1){var a2=path[path.length-2],al2=(a2.A-c.A)===4;
+    eq=nucz(a2.A,a2.Z)+AR+nucz(c.A,c.Z)+' + '+(al2?nuc(4,2,'He')+'<span class="pill no">α</span>':nuc(0,-1,'e')+' + ν̄<span class="pill ok">β⁻</span>')}
+  else eq=nucz(c.A,c.Z)+' <span style="color:var(--mute);font-size:18px">Startnuklid</span>';
+  document.getElementById('mapEq').innerHTML=eq;
+  var msg=document.getElementById('mapMsg'),done=(c.Z===82&&c.A===206);
+  seriesOK=path.length-1<=SERIES.length&&path.every(function(s,i){return i===0||true});
+  var N=c.A-c.Z;
+  if(done)msg.innerHTML='<span class="win">Geschafft: Blei-206 ist stabil, die Reihe endet hier. Du hast '+al+' α- und '+be+' β⁻-Zerfälle gebraucht (richtig: 8 und 6).</span>';
+  else msg.innerHTML=nm(c.Z)+'-'+c.A+' hat Z = '+c.Z+' und N = '+N+'. Noch zu überbrücken: '+(c.A-206)+' Nukleonen und '+(82-c.Z>=0?(82-c.Z)+' Protonen nach unten':(c.Z-82)+' Protonen')+'.';
+  var out=function(dz,da){var nz=c.Z+dz,na=c.A+da,nn=na-nz;return nz<Z0||nz>Z1||nn<N0||nn>N1};
+  document.getElementById('bA').disabled=done||out(-2,-4);
+  document.getElementById('bB').disabled=done||out(1,0);
+  document.getElementById('bUndo').disabled=path.length<2||!!playing;
+}
+function step(t,anim){
+  var c=path[path.length-1];
+  path.push(t==='a'?{Z:c.Z-2,A:c.A-4}:{Z:c.Z+1,A:c.A});render(anim!==false);
+}
+document.getElementById('bA').onclick=function(){stop();step('a')};
+document.getElementById('bB').onclick=function(){stop();step('b')};
+document.getElementById('bUndo').onclick=function(){stop();if(path.length>1){path.pop();render(false)}};
+document.getElementById('bReset').onclick=function(){stop();path=[{Z:92,A:238}];render(false)};
+function stop(){if(playing){clearInterval(playing);playing=null;document.getElementById('bPlay').textContent='▶ Reihe abspielen'}}
+document.getElementById('bPlay').onclick=function(){
+  if(playing){stop();render(false);return}
+  path=[{Z:92,A:238}];render(false);var i=0;
+  document.getElementById('bPlay').textContent='❚❚ Pause';
+  playing=setInterval(function(){
+    if(i>=SERIES.length){stop();render(false);return}
+    step(SERIES[i++]);document.getElementById('bUndo').disabled=true;
+  },reduce?700:1100);
+};
+
+/* ---------- 4 Zufall ---------- */
+var rg=document.getElementById('rndGrid'),rx=rg.getContext('2d'),rp=document.getElementById('rndPlot'),px=rp.getContext('2d');
+var alive,hist,tt,rtimer=null,flash;
+function rinit(){alive=[];flash=[];for(var i=0;i<100;i++){alive.push(true);flash.push(0)}hist=[100];tt=0;rdraw();}
+function p(){return +document.getElementById('pSlide').value/100}
+function rdraw(){
+  rx.clearRect(0,0,500,500);var s=50;
+  for(var i=0;i<100;i++){var cx0=(i%10)*s+s/2,cy0=Math.floor(i/10)*s+s/2;
+    if(alive[i]){var g=rx.createRadialGradient(cx0-6,cy0-6,3,cx0,cy0,20);g.addColorStop(0,'#c9ecff');g.addColorStop(1,'#2f8fd0');rx.fillStyle=g;rx.beginPath();rx.arc(cx0,cy0,19,0,7);rx.fill()}
+    else{rx.fillStyle='#16233f';rx.beginPath();rx.arc(cx0,cy0,19,0,7);rx.fill();rx.strokeStyle=flash[i]>0?'#ff8a65':'#24365c';rx.lineWidth=flash[i]>0?4:1.5;rx.stroke()}}
+  var w=640,h=440,L=56,B=44,T=16,R=14;px.clearRect(0,0,w,h);
+  px.font='15px sans-serif';px.fillStyle='#a7b6d6';px.strokeStyle='#24365c';px.lineWidth=1;
+  var tmax=Math.max(20,hist.length+2);
+  for(var v=0;v<=100;v+=25){var y=T+(h-T-B)*(1-v/100);px.beginPath();px.moveTo(L,y);px.lineTo(w-R,y);px.stroke();px.fillText(v,L-34,y+5)}
+  for(var t=0;t<=tmax;t+=5){var x=L+(w-L-R)*t/tmax;px.fillText(t,x-6,h-B+22)}
+  px.fillStyle='#eef3ff';px.fillText('Zeitschritte',L+(w-L-R)/2-36,h-6);
+  px.save();px.translate(14,T+(h-T-B)/2+40);px.rotate(-Math.PI/2);px.fillText('Kerne übrig',0,0);px.restore();
+  px.setLineDash([6,5]);px.strokeStyle='#ffd166';px.lineWidth=2;px.beginPath();
+  for(var k=0;k<=tmax;k++){var xx=L+(w-L-R)*k/tmax,yy=T+(h-T-B)*(1-100*Math.pow(1-p(),k)/100);k?px.lineTo(xx,yy):px.moveTo(xx,yy)}px.stroke();px.setLineDash([]);
+  px.strokeStyle='#5cc8ff';px.lineWidth=3;px.beginPath();
+  hist.forEach(function(v2,k){var xx=L+(w-L-R)*k/tmax,yy=T+(h-T-B)*(1-v2/100);k?px.lineTo(xx,yy):px.moveTo(xx,yy)});px.stroke();
+  px.fillStyle='#5cc8ff';hist.forEach(function(v2,k){var xx=L+(w-L-R)*k/tmax,yy=T+(h-T-B)*(1-v2/100);px.beginPath();px.arc(xx,yy,4,0,7);px.fill()});
+  document.getElementById('rLeft').textContent=hist[hist.length-1];document.getElementById('rT').textContent=tt;
+}
+function rstep(){
+  for(var i=0;i<100;i++){flash[i]=0;if(alive[i]&&Math.random()<p()){alive[i]=false;flash[i]=1}}
+  tt++;hist.push(alive.filter(Boolean).length);rdraw();
+  if(hist[hist.length-1]===0||tt>=60)rstop();
+}
+function rstop(){if(rtimer){clearInterval(rtimer);rtimer=null}document.getElementById('rPlay').textContent='▶ Start'}
+document.getElementById('rPlay').onclick=function(){if(rtimer){rstop();return}if(hist[hist.length-1]===0)rinit();document.getElementById('rPlay').textContent='❚❚ Pause';rtimer=setInterval(rstep,reduce?400:650)};
+document.getElementById('rReset').onclick=function(){rstop();rinit()};
+document.getElementById('pSlide').oninput=function(){document.getElementById('pVal').textContent=this.value+' %';rstop();rinit()};
+
+/* ---------- 5 Quiz ---------- */
+var Q=[
+ {q:'Radium-226 hat die Protonenzahl 88. Wie viele Neutronen hat der Kern?',o:['138','88','226','314'],a:0,e:'N = A − Z = 226 − 88 = 138.'},
+ {q:'Was haben Isotope eines Elements gemeinsam?',o:['Dieselbe Protonenzahl Z','Dieselbe Neutronenzahl N','Dieselbe Nukleonenzahl A','Dieselbe Masse'],a:0,e:'Isotope haben gleiches Z (also dasselbe Element), aber verschiedenes N und damit verschiedenes A.'},
+ {q:'Wie sieht ein α-Zerfall in der Nuklidkarte aus?',o:['2 links, 2 runter','1 links, 1 hoch','2 rechts, 2 hoch','Kein Schritt'],a:0,e:'α-Zerfall: N − 2 und Z − 2. Ein β⁻-Zerfall wäre 1 links, 1 hoch, γ bewegt nichts.'},
+ {q:'Thorium-234 (Z = 90) zerfällt durch β⁻. Was entsteht?',o:['Protactinium-234 (Z = 91)','Radium-230 (Z = 88)','Thorium-233 (Z = 90)','Actinium-234 (Z = 89)'],a:0,e:'Beim β⁻-Zerfall bleibt A = 234, Z steigt um 1 auf 91. Das ist Protactinium.'},
+ {q:'U-238 wird über eine Zerfallsreihe zu Pb-206. Wie viele α-Zerfälle sind es?',o:['8','6','14','32'],a:0,e:'ΔA = 32, jeder α-Zerfall nimmt 4 weg: 32 ÷ 4 = 8. Dazu kommen 6 β⁻-Zerfälle.'},
+ {q:'Warum haben schwere stabile Kerne mehr Neutronen als Protonen?',o:['Neutronen stärken die Kernkraft, ohne die Abstoßung zu erhöhen','Neutronen sind schwerer als Protonen','Neutronen sind positiv geladen','Elektronen brauchen den Platz'],a:0,e:'Neutronen sind ungeladen: Sie erhöhen die anziehende Kernkraft und fügen keine elektrische Abstoßung hinzu.'}
+];
+var qb=document.getElementById('quizBox'),sc=0,ans=0;
+Q.forEach(function(it,qi){
+  var idx=it.o.map(function(_,i){return i}).sort(function(){return Math.random()-.5});
+  var d=document.createElement('div');d.className='q';
+  var h=document.createElement('h3');h.textContent=(qi+1)+'. '+it.q;d.appendChild(h);
+  var ob=document.createElement('div');ob.className='opts';d.appendChild(ob);
+  var why=document.createElement('div');why.className='why';d.appendChild(why);
+  idx.forEach(function(oi){var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=it.o[oi];
+    b.onclick=function(){
+      var all=ob.querySelectorAll('.opt');for(var k=0;k<all.length;k++)all[k].disabled=true;
+      var ok=oi===it.a;b.classList.add(ok?'right':'wrong');
+      if(!ok){for(var k2=0;k2<all.length;k2++){if(all[k2].textContent===it.o[it.a])all[k2].classList.add('right')}}
+      why.textContent=(ok?'Richtig. ':'Nicht ganz. ')+it.e;why.classList.add('on');
+      if(ok)sc++;ans++;
+      if(ans===Q.length)document.getElementById('score').textContent=sc+' von '+Q.length+' richtig'+(sc===Q.length?' – stark!':'');
+    };ob.appendChild(b)});
+  qb.appendChild(d);
+});
+
+sel(7);render(false);rinit();requestAnimationFrame(drawNuc);
+})();
+</script>
+</body>
+</html>
